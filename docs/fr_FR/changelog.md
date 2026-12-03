@@ -4,6 +4,8 @@
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 # 03/12/2026
+- Nouveau widget (PC et mobile) : zones avec leur nom, leur durée et la zone en cours, boutons lancer / arrêter, retard pluie réglable avec − et +, capteur de pluie, test de toutes les zones (double appui), heure du boîtier
+- Les boutons n'apparaissent que pour un utilisateur autorisé à exécuter ; lancement bloqué si la durée de la zone n'est pas réglée ou pendant un retard pluie
 - Bibliothèque **pyrainbird 6.0.2** (d'Allen Porter), installée par les dépendances au lieu d'une copie embarquée : **Debian 12 (Python 3.11) obligatoire**, relancer les dépendances après la mise à jour
 - Un seul appel par minute pour lire tout l'état (zones, retard pluie, capteur, date, heure), au lieu d'un par information et par zone ; une seule exécution par action
 - Nouvelle commande **Connecté** ; un Rain Bird injoignable ne fait plus écrire de message d'erreur à la place des valeurs

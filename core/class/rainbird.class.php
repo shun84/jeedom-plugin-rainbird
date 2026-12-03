@@ -62,6 +62,39 @@ class rainbird extends eqLogic {
 
     /* *********************Méthodes d'instance************************* */
 
+    /** Widget : zones avec nom, durée et état, retard pluie, capteur, test. */
+    public function toHtml($_version = 'dashboard') {
+        $replace = $this->preToHtml($_version);
+        if (!is_array($replace)) {
+            return $replace;
+        }
+        $version = jeedom::versionAlias($_version);
+        $nbzone = (int) $this->getConfiguration('nbzone');
+        $data = array('info' => array(), 'actions' => array(), 'nbzone' => $nbzone, 'mobile' => $version == 'mobile');
+        foreach ($this->getCmd('info') as $cmd) {
+            $data['info'][$cmd->getLogicalId()] = array('id' => intval($cmd->getId()), 'value' => $cmd->execCmd(), 'history' => $cmd->getIsHistorized() == 1);
+        }
+        // Boutons seulement pour un utilisateur autorisé à exécuter
+        if ($this->hasRight('x')) {
+            $actions = array('stopirrigation', 'setraindelay', 'zonetest');
+            for ($i = 1; $i <= $nbzone; $i++) {
+                $actions[] = 'zonelancer' . $i;
+                $actions[] = 'zonestop' . $i;
+            }
+            foreach ($actions as $logicalId) {
+                $cmd = $this->getCmd('action', $logicalId);
+                if (is_object($cmd)) {
+                    $data['actions'][$logicalId] = intval($cmd->getId());
+                }
+            }
+        }
+        $id = 'rainbirdW' . $this->getId() . '_' . mt_rand();
+        $replace['#cmd#'] = '<div class="rbw" id="' . $id . '"></div><script>' . file_get_contents(__DIR__ . '/../../desktop/js/widget.js')
+            . "\nrainbirdWidget.init(" . json_encode($id) . ', ' . json_encode($data, JSON_HEX_TAG | JSON_HEX_AMP) . ')</script>';
+        $replace['#eqLogic_class#'] = 'eqLogic_layout_default';
+        return $this->postToHtml($_version, template_replace($replace, getTemplate('core', $version, 'eqLogic')));
+    }
+
     /** Le mot de passe est chiffré dans la base Jeedom. */
     public function encrypt() {
         $this->setConfiguration('mdprainbird', utils::encrypt($this->getConfiguration('mdprainbird')));
