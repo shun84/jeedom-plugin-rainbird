@@ -1,5 +1,11 @@
 ![icon du site RainBird](https://camo.githubusercontent.com/7bfadb412f350a026aa329f71cb895697e7727f63d8b636bdc62ca8b9742282c/687474703a2f2f69717765622e7261696e626972642e636f6d2f69712f696d616765732f6c6f676f732f7261696e626972642e706e67)
 
+>**IMPORTANT : Debian 12 obligatoire (depuis la mise à jour du 03/12/2026)**
+>
+>Le plugin utilise la bibliothèque [pyrainbird](https://github.com/allenporter/pyrainbird) 6.0.2, qui demande **Python 3.11 ou plus**, donc **Debian 12** (Bookworm) au minimum. Sur Debian 11, l'installation des dépendances s'arrête avec le message « Python 3.11 ou plus est nécessaire » et le Rain Bird ne répond plus.
+>
+>Après la mise à jour du plugin, **relancez les dépendances** depuis la page du plugin, même si elles apparaissent vertes.
+
 # Vérification pour le bon fonctionnement du plugin et du contrôleur RainBird
 - Le module WiFi RainBird ne doit pas être sur le **Channel 13** de votre wifi.
 - Définissez une adresse IP statique pour votre contrôleur **RainBird** via votre Box / Routeur
