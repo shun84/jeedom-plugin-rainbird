@@ -15,4 +15,6 @@ docs/.sass-cache/
 # Python
 __pycache__/
 resources/pypython.log
-/resources/pyrainbird/env/
+/resources/pyrainbird/
+/resources/venv/
+/resources/venv.new/

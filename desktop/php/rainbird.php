@@ -24,29 +24,29 @@ $eqLogics = eqLogic::byType($plugin->getId());
 		</div>
 		<legend><i class="fas fa-table"></i> {{Mes RainBird}}</legend>
         <?php
-        if (count($eqLogics) == 0) {
-            echo '<br/><div class="text-center" style="font-size:1.2em;font-weight:bold;">{{Aucun équipement Rainbird n\'est paramétré, cliquer sur "Ajouter" pour commencer}}</div>';
-        } else {
-            // Champ de recherche
-            echo '<div class="input-group" style="margin:5px;">';
-            echo    '<input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchEqlogic"/>';
-            echo    '<div class="input-group-btn">';
-            echo        '<a id="bt_resetSearch" class="btn" style="width:30px"><i class="fas fa-times"></i></a>';
-            echo        '<a class="btn roundedRight hidden" id="bt_pluginDisplayAsTable" data-coreSupport="1" data-state="0"><i class="fas fa-grip-lines"></i></a>';
-            echo    '</div>';
-            echo '</div>';
-            // Liste des équipements du plugin
-            echo '<div class="eqLogicThumbnailContainer">';
-            foreach ($eqLogics as $eqLogic) {
-                $opacity = ($eqLogic->getIsEnable()) ? '' : 'disableCard';
-                echo '<div class="eqLogicDisplayCard cursor '.$opacity.'" data-eqLogic_id="' . $eqLogic->getId() . '">';
-                echo    '<img src="' . $plugin->getPathImgIcon() . '"/>';
-                echo    '<br>';
-                echo    '<span class="name">' . $eqLogic->getHumanName(true, true) . '</span>';
-                echo '</div>';
-            }
-            echo '</div>';
-        }
+			if (count($eqLogics) == 0) {
+				echo '<br/><div class="text-center" style="font-size:1.2em;font-weight:bold;">{{Aucun équipement Rainbird n\'est paramétré, cliquer sur "Ajouter" pour commencer}}</div>';
+			} else {
+				// Champ de recherche
+				echo '<div class="input-group" style="margin:5px;">';
+				echo    '<input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchEqlogic"/>';
+				echo    '<div class="input-group-btn">';
+				echo        '<a id="bt_resetSearch" class="btn" style="width:30px"><i class="fas fa-times"></i></a>';
+				echo        '<a class="btn roundedRight hidden" id="bt_pluginDisplayAsTable" data-coreSupport="1" data-state="0"><i class="fas fa-grip-lines"></i></a>';
+				echo    '</div>';
+				echo '</div>';
+				// Liste des équipements du plugin
+				echo '<div class="eqLogicThumbnailContainer">';
+				foreach ($eqLogics as $eqLogic) {
+					$opacity = ($eqLogic->getIsEnable()) ? '' : 'disableCard';
+					echo '<div class="eqLogicDisplayCard cursor '.$opacity.'" data-eqLogic_id="' . $eqLogic->getId() . '">';
+					echo    '<img src="' . $plugin->getPathImgIcon() . '"/>';
+					echo    '<br>';
+					echo    '<span class="name">' . $eqLogic->getHumanName(true, true) . '</span>';
+					echo '</div>';
+				}
+				echo '</div>';
+			}
         ?>
 	</div>
 	<div class="col-xs-12 eqLogic" style="display: none;">
@@ -151,24 +151,21 @@ $eqLogics = eqLogic::byType($plugin->getId());
 						</div>
 						<div class="col-lg-5">
 							<legend><i class="fas fa-info"></i> {{Informations}}</legend>
-                            <?php
-                                foreach ($eqLogics as $eqLogic){
-                                    echo '<div class="form-group">';
-                                    echo    '<label class="col-lg-2" for="model_rainbird">{{Model}}</label>';
-                                    echo    '<input type="text" class="col-lg-3 eqLogicAttr form-control" id="model_rainbird" value="'.$eqLogic->getConfiguration('model').'" data-l1key="configuration" data-l2key="model" readonly>';
-                                    echo '</div>';
-                                    echo '<div class="form-group">';
-                                    echo    '<label class="col-lg-2" for="version_rainbird">{{Version}}</label>';
-                                    echo    '<input type="text" class="col-lg-3 eqLogicAttr form-control" id="version_rainbird" value="'.$eqLogic->getConfiguration('version').'" data-l1key="configuration" data-l2key="version" readonly>';
-                                    echo '</div>';
-                                    echo '<div class="form-group">';
-                                    echo    '<label class="col-lg-2" for="serial_rainbird" data-help="Test">{{No Serial}}';
-                                    echo        '<sup><i class="fas fa-question-circle tooltips" title="{{Si vous avez un 0 correspond à un ESP-RZXe}}"></i></sup>';
-								    echo    '</label>';
-                                    echo    '<input type="text" class="col-lg-3 eqLogicAttr form-control" id="serial_rainbird" value="'.$eqLogic->getConfiguration('serial').'" data-l1key="configuration" data-l2key="serial" readonly>';
-                                    echo '</div>';
-                                }
-                            ?>
+                            <!-- Rempli par Jeedom avec l'équipement ouvert -->
+                            <div class="form-group">
+                                <label class="col-lg-2" for="model_rainbird">{{Modèle}}</label>
+                                <input type="text" class="col-lg-3 eqLogicAttr form-control" id="model_rainbird" data-l1key="configuration" data-l2key="model" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2" for="version_rainbird">{{Version}}</label>
+                                <input type="text" class="col-lg-3 eqLogicAttr form-control" id="version_rainbird" data-l1key="configuration" data-l2key="version" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-lg-2" for="serial_rainbird">{{No Serial}}
+                                    <sup><i class="fas fa-question-circle tooltips" title="{{Si vous avez un 0 correspond à un ESP-RZXe}}"></i></sup>
+                                </label>
+                                <input type="text" class="col-lg-3 eqLogicAttr form-control" id="serial_rainbird" data-l1key="configuration" data-l2key="serial" readonly>
+                            </div>
 						</div>
 					</fieldset>
 				</form>
@@ -180,37 +177,42 @@ $eqLogics = eqLogic::byType($plugin->getId());
                         <div class="row">
                             <div class="col-lg-6">
                                 <legend><i class="fas fa-hourglass-half"></i> {{Durée des zones}}</legend>
+                                <div class="alert alert-info rb-nozone" style="display:none">{{Saisissez l'adresse IP et le mot de passe dans l'onglet Équipement, puis sauvegardez : les zones du Rain Bird seront détectées.}}</div>
                                     <?php
-                                        if ($eqLogics){
-                                            for ($i = 1; $i <= $eqLogics[0]->getConfiguration('nbzone'); $i++){
-                                                echo '<div class="form-group">';
-                                                echo    '<label for="duree'.$i.'" class="col-sm-3 control-label">{{Zone ' . $i . '}}</label>';
-                                                echo    '<div class="col-sm-7">';
-                                                echo        '<input type="number" class="eqLogicAttr form-control"  id="duree'.$i.'" data-l1key="configuration" data-l2key="duree'.$i.'">';
-                                                echo    '</div>';
-                                                echo '</div>';
-                                            }
+                                        // Toutes les zones possibles : printEqLogic n'affiche que celles de l'équipement ouvert
+                                        for ($i = 1; $i <= 32; $i++){
+                                            echo '<div class="form-group rb-zone" data-zone="' . $i . '" style="display:none">';
+                                            echo    '<label for="duree'.$i.'" class="col-sm-3 control-label">{{Zone}} ' . $i . '</label>';
+                                            echo    '<div class="col-sm-7"><div class="input-group">';
+                                            echo        '<input type="number" min="0" max="240" step="1" class="eqLogicAttr form-control" id="duree'.$i.'" data-l1key="configuration" data-l2key="duree'.$i.'">';
+                                            echo        '<span class="input-group-addon">{{min}}</span>';
+                                            echo    '</div></div>';
+                                            echo '</div>';
                                         }
                                     ?>
                                 <div class="form-group">
-                                    <label for="dureetestzone" class="col-sm-3 control-label">{{Tout les zones}}</label>
-                                    <div class="col-sm-7">
-                                        <input type="number" class="eqLogicAttr form-control"  id="dureetestzone" data-l1key="configuration" data-l2key="dureetestzone">
-                                    </div>
+                                    <label for="dureetestzone" class="col-sm-3 control-label">{{Test de toutes les zones}}
+                                        <sup><i class="fas fa-question-circle tooltips" title="{{Durée d'arrosage de chaque zone, l'une après l'autre, pour la commande Zone Test}}"></i></sup>
+                                    </label>
+                                    <div class="col-sm-7"><div class="input-group">
+                                        <input type="number" min="1" max="99" step="1" class="eqLogicAttr form-control" id="dureetestzone" data-l1key="configuration" data-l2key="dureetestzone">
+                                        <span class="input-group-addon">{{min par zone}}</span>
+                                    </div></div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="col-sm-offset-3 col-sm-7"><span class="help-block">{{0 min : la zone ne peut pas être lancée depuis Jeedom.}}</span></div>
                                 </div>
                             </div>
                             <div class="col-lg-6">
                                 <legend><i class="fas fa-ellipsis-v"></i> {{Nom des zones}}</legend>
                                 <?php
-                                    if ($eqLogics) {
-                                        for ($i = 1; $i <= $eqLogics[0]->getConfiguration('nbzone'); $i++) {
-                                            echo '<div class="form-group">';
-                                            echo    '<label for="nomzone' . $i . '" class="col-sm-3 control-label">{{Nom de la Zone ' . $i . '}}</label>';
-                                            echo    '<div class="col-sm-7">';
-                                            echo        '<input type="text" class="eqLogicAttr form-control"  id="nomzone' . $i . '" data-l1key="configuration" data-l2key="nomzone' . $i . '">';
-                                            echo    '</div>';
-                                            echo '</div>';
-                                        }
+                                    for ($i = 1; $i <= 32; $i++) {
+                                        echo '<div class="form-group rb-zone" data-zone="' . $i . '" style="display:none">';
+                                        echo    '<label for="nomzone' . $i . '" class="col-sm-3 control-label">{{Nom de la zone}} ' . $i . '</label>';
+                                        echo    '<div class="col-sm-7">';
+                                        echo        '<input type="text" maxlength="50" class="eqLogicAttr form-control" id="nomzone' . $i . '" data-l1key="configuration" data-l2key="nomzone' . $i . '">';
+                                        echo    '</div>';
+                                        echo '</div>';
                                     }
                                 ?>
                             </div>
