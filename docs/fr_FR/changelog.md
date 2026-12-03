@@ -3,6 +3,18 @@
 >**IMPORTANT**
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
+# 03/12/2026
+- Bibliothèque **pyrainbird 6.0.2** (d'Allen Porter), installée par les dépendances au lieu d'une copie embarquée : **Debian 12 (Python 3.11) obligatoire**, relancer les dépendances après la mise à jour
+- Un seul appel par minute pour lire tout l'état (zones, retard pluie, capteur, date, heure), au lieu d'un par information et par zone ; une seule exécution par action
+- Nouvelle commande **Connecté** ; un Rain Bird injoignable ne fait plus écrire de message d'erreur à la place des valeurs
+- Mot de passe chiffré dans la base Jeedom et transmis par variable d'environnement (plus dans la ligne de commande)
+- Le Rain Bird n'est interrogé à l'enregistrement que si l'adresse ou le mot de passe change
+- Lancer une zone sans durée réglée affiche une erreur au lieu de ne rien faire ; arrosage refusé pendant un retard pluie
+- Correction : « Stop Irrigation » mettait à jour une zone inexistante ; les zones 11 à 19 lançaient la mauvaise zone
+- Suppression de l'« Ajustement saisonnier » : la commande ne faisait que lire la valeur, sans la modifier
+- Les commandes « Programme » ne sont plus créées sur les modèles sans programmes (ESP-RZXe)
+- Dépendances : plus d'`apt-get autoremove`, nouvel environnement Python remplacé seulement si l'installation réussit
+
 # 14/06/2022
 - Fix bug de la vrai mise en place de l'environnement virtuel de Python
 

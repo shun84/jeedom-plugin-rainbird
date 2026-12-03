@@ -99,6 +99,12 @@ $('#bt_resetObjectSearch').on('click', function() {
 })
 
 function printEqLogic(_eqLogic) {
+    // Zones de l'équipement ouvert seulement (détectées sur le Rain Bird à l'enregistrement)
+    var nbzone = parseInt(_eqLogic.configuration && _eqLogic.configuration.nbzone, 10) || 0;
+    $('.rb-zone').each(function () {
+        $(this).toggle(parseInt($(this).attr('data-zone'), 10) <= nbzone);
+    });
+    $('.rb-nozone').toggle(nbzone === 0);
     printScheduling(_eqLogic);
 }
 

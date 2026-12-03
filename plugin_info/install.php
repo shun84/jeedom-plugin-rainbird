@@ -33,7 +33,18 @@ require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
       }
 
       foreach (rainbird::byType('rainbird') as $rainbird){
-          $rainbird->save();
+          // Ajustement saisonnier : pyrainbird ne sait que le lire, la commande ne faisait rien
+          if ($rainbird->removeWaterBudget() > 0) {
+              log::add('rainbird', 'info', $rainbird->getHumanName() . ' : ' . __('commandes d\'ajustement saisonnier supprimées (non pilotables)', __FILE__));
+          }
+          // Enregistrer chiffre le mot de passe et crée les nouvelles commandes
+          try {
+              // Sans changement, Jeedom n'enregistre rien et le mot de passe resterait en clair
+              $rainbird->setChanged(true);
+              $rainbird->save();
+          } catch (Throwable $e) {
+              log::add('rainbird', 'error', $rainbird->getHumanName() . ' : ' . $e->getMessage());
+          }
       }
 
   }

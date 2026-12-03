@@ -1,7 +1,7 @@
 ![icon du site RainBird](https://camo.githubusercontent.com/7bfadb412f350a026aa329f71cb895697e7727f63d8b636bdc62ca8b9742282c/687474703a2f2f69717765622e7261696e626972642e636f6d2f69712f696d616765732f6c6f676f732f7261696e626972642e706e67)
 
 Il y a aucune affiliation avec l'entreprise Rainbird.
-J'utilise l'**API Python** sur le lien suivant : https://github.com/jbarrancos/pyrainbird
+J'utilise la bibliothèque Python [pyrainbird](https://github.com/allenporter/pyrainbird) (version 6.0.2), installée par les dépendances du plugin. **Debian 12 (Python 3.11) est nécessaire.**
 
 # Jeedom-plugin-rainbird
 
