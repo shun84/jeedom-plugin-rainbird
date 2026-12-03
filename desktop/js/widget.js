@@ -69,10 +69,11 @@ if (typeof window.rainbirdWidget !== 'object') {
       return cmd && cmd.value !== null && cmd.value !== undefined ? String(cmd.value) : ''
     }
 
-    function hist(w, key, html) {
+    /* Une seule bulle : « label · historique » (pas de bulle imbriquée) */
+    function hist(w, key, html, label) {
       var cmd = w.data.info[key]
-      if (!cmd || !cmd.history) return html
-      return '<span class="history cursor' + (w.data.mobile ? ' cmd' : '') + '" data-type="info" data-cmd_id="' + cmd.id + '" title="Historique">' + html + '</span>'
+      if (!cmd || !cmd.history) return label ? '<span title="' + esc(label) + '">' + html + '</span>' : html
+      return '<span class="history cursor' + (w.data.mobile ? ' cmd' : '') + '" data-type="info" data-cmd_id="' + cmd.id + '" title="' + esc(label ? label + ' · historique' : 'Historique') + '">' + html + '</span>'
     }
 
     function can(w, action) {
@@ -106,7 +107,7 @@ if (typeof window.rainbirdWidget !== 'object') {
       for (var z = 1; z <= w.data.nbzone; z++) {
         var on = active.indexOf(z) >= 0
         var minutes = num(w, 'timezone' + z) || 0
-        html += '<div class="rbw-zone' + (on ? ' rbw-active' : '') + '"><span class="rbw-dot"></span><span class="rbw-name" title="' + esc(zoneName(w, z)) + '">' + hist(w, 'getzonelancer' + z, esc(zoneName(w, z))) + '</span>'
+        html += '<div class="rbw-zone' + (on ? ' rbw-active' : '') + '"><span class="rbw-dot"></span><span class="rbw-name">' + hist(w, 'getzonelancer' + z, esc(zoneName(w, z)), zoneName(w, z)) + '</span>'
         html += '<span class="rbw-min">' + (minutes > 0 ? minutes + ' min' : 'durée ?') + '</span>'
         if (on && can(w, 'zonestop' + z)) {
           html += '<button data-role="none" type="button" class="rbw-round rbw-stopzone" data-rbw="stop" data-zone="' + z + '" title="Arrêter"' + (busy ? ' disabled' : '') + '><i class="fas fa-stop"></i></button>'
