@@ -70,7 +70,17 @@ class rainbird extends eqLogic {
         }
         $version = jeedom::versionAlias($_version);
         $nbzone = (int) $this->getConfiguration('nbzone');
-        $data = array('info' => array(), 'actions' => array(), 'nbzone' => $nbzone, 'mobile' => $version == 'mobile');
+        $data = array('info' => array(), 'actions' => array(), 'nbzone' => $nbzone, 'hidden' => array(), 'mobile' => $version == 'mobile');
+        // Zone masquée dans le widget si sa commande « Lancer » ou son état est décoché (« Afficher ») dans l'onglet Commandes
+        for ($i = 1; $i <= $nbzone; $i++) {
+            foreach (array('zonelancer' . $i, 'getzonelancer' . $i) as $logicalId) {
+                $cmd = $this->getCmd(null, $logicalId);
+                if (is_object($cmd) && $cmd->getIsVisible() == 0) {
+                    $data['hidden'][] = $i;
+                    break;
+                }
+            }
+        }
         foreach ($this->getCmd('info') as $cmd) {
             $data['info'][$cmd->getLogicalId()] = array('id' => intval($cmd->getId()), 'value' => $cmd->execCmd(), 'history' => $cmd->getIsHistorized() == 1);
         }

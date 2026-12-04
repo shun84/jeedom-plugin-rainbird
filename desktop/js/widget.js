@@ -105,6 +105,8 @@ if (typeof window.rainbirdWidget !== 'object') {
       // Zones
       html += '<div class="rbw-zones">'
       for (var z = 1; z <= w.data.nbzone; z++) {
+        // Zone masquée dans l'onglet Commandes : absente de la liste (l'état « Arrosage : … » la signale toujours)
+        if (w.data.hidden && w.data.hidden.indexOf(z) !== -1) continue
         var on = active.indexOf(z) >= 0
         var minutes = num(w, 'timezone' + z) || 0
         html += '<div class="rbw-zone' + (on ? ' rbw-active' : '') + '"><span class="rbw-dot"></span><span class="rbw-name">' + hist(w, 'getzonelancer' + z, esc(zoneName(w, z)), zoneName(w, z)) + '</span>'

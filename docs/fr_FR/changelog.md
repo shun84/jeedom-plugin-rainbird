@@ -3,6 +3,9 @@
 >**IMPORTANT**
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
+# 04/12/2026
+- Widget : une zone dont la commande « Lancer la zone » ou l'état est masqué (case « Afficher » décochée dans l'onglet Commandes) n'apparaît plus dans la liste ; si elle arrose, l'état « Arrosage : … » la signale toujours. Merci pour la suggestion !
+
 # 03/12/2026
 - Nouveau widget (PC et mobile) : zones avec leur nom, leur durée et la zone en cours, boutons lancer / arrêter, retard pluie réglable avec − et +, capteur de pluie, test de toutes les zones (double appui), heure du boîtier
 - Les boutons n'apparaissent que pour un utilisateur autorisé à exécuter ; lancement bloqué si la durée de la zone n'est pas réglée ou pendant un retard pluie
